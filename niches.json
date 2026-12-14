@@ -1,0 +1,50 @@
+﻿[
+  {
+    "slug": "shopify-profit-margin-calculator",
+    "title": "Shopify Net Profit & Margin Calculator (USD)",
+    "category": "E-Commerce",
+    "description": "Calculate true net profit per order after Shopify fees, COGS, shipping, and ad spend.",
+    "inputs": [
+      { "id": "price", "label": "Selling Price ($)", "default": 49.99 },
+      { "id": "cogs", "label": "Product Cost / COGS ($)", "default": 14.50 },
+      { "id": "shipping", "label": "Shipping & Packaging ($)", "default": 5.00 },
+      { "id": "ad_spend", "label": "Ad Spend per Sale / CPA ($)", "default": 12.00 }
+    ],
+    "formula_js": "const fee = (price * 0.029) + 0.30; const profit = price - cogs - shipping - ad_spend - fee; const margin = price > 0 ? (profit / price) * 100 : 0; return { primaryLabel: 'Net Profit per Order', primaryValue: '$' + profit.toFixed(2), secondaryLabel: 'Net Profit Margin', secondaryValue: margin.toFixed(1) + '%' };",
+    "upsell_title": "Automated E-Commerce P&L & Inventory Ledger",
+    "upsell_desc": "Track multi-SKU margins, ad ROAS, and monthly net cashflow in our plug-and-play Notion & Excel system.",
+    "upsell_price": "$14"
+  },
+  {
+    "slug": "freelance-hourly-rate-calculator",
+    "title": "US Freelance & Consultant Hourly Rate Calculator",
+    "category": "Consulting",
+    "description": "Find the minimum hourly rate required to hit your target annual USD income after taxes and non-billable hours.",
+    "inputs": [
+      { "id": "target_income", "label": "Target Annual Net Income ($)", "default": 85000 },
+      { "id": "expenses", "label": "Annual Software & Overhead ($)", "default": 4000 },
+      { "id": "tax_rate", "label": "Estimated Tax Rate (%)", "default": 25 },
+      { "id": "billable_hours", "label": "Billable Hours per Week", "default": 25 }
+    ],
+    "formula_js": "const grossNeeded = (target_income + expenses) / (1 - (tax_rate / 100)); const totalHours = billable_hours * 48; const hourly = totalHours > 0 ? grossNeeded / totalHours : 0; return { primaryLabel: 'Minimum Hourly Rate', primaryValue: '$' + hourly.toFixed(2) + '/hr', secondaryLabel: 'Gross Revenue Target', secondaryValue: '$' + Math.round(grossNeeded).toLocaleString() + '/yr' };",
+    "upsell_title": "Freelance Client OS & Invoice Tracker",
+    "upsell_desc": "Manage retainers, billable hours, and quarterly tax estimates in one clean dashboard.",
+    "upsell_price": "$12"
+  },
+  {
+    "slug": "saas-ltv-cac-calculator",
+    "title": "SaaS LTV to CAC Ratio & Payback Calculator",
+    "category": "SaaS Metrics",
+    "description": "Measure customer lifetime value, acquisition efficiency, and payback period in months.",
+    "inputs": [
+      { "id": "arpu", "label": "Monthly Revenue per User / ARPU ($)", "default": 49 },
+      { "id": "gross_margin", "label": "Gross Margin (%)", "default": 80 },
+      { "id": "churn", "label": "Monthly Churn Rate (%)", "default": 4.5 },
+      { "id": "cac", "label": "Customer Acquisition Cost / CAC ($)", "default": 220 }
+    ],
+    "formula_js": "const ltv = churn > 0 ? (arpu * (gross_margin / 100)) / (churn / 100) : 0; const ratio = cac > 0 ? ltv / cac : 0; return { primaryLabel: 'LTV : CAC Ratio', primaryValue: ratio.toFixed(2) + 'x', secondaryLabel: 'Customer Lifetime Value (LTV)', secondaryValue: '$' + Math.round(ltv).toLocaleString() };",
+    "upsell_title": "SaaS Unit Economics & Runway Financial Model",
+    "upsell_desc": "Investor-ready spreadsheet with cohort churn modeling, MRR forecasting, and burn rate charts.",
+    "upsell_price": "$19"
+  }
+]
