@@ -42,7 +42,7 @@ payload = {
 raw_text = None
 last_error = ""
 
-for model in ["gemini-2.5-flash", "gemini-2.5-flash-lite"]:
+for model in ["gemini-3.5-flash", "gemini-3.5-flash-lite"]:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={API_KEY}"
     req = urllib.request.Request(
         url,
