@@ -1,10 +1,11 @@
-﻿import json
+import json
 import os
+import urllib.error
 import urllib.request
 
-API_KEY = os.environ.get("GEMINI_API_KEY")
+API_KEY = (os.environ.get("GEMINI_API_KEY") or "").strip()
 if not API_KEY:
-    raise ValueError("Missing GEMINI_API_KEY")
+    raise ValueError("GEMINI_API_KEY secret is empty! Check Settings -> Secrets and variables -> Actions.")
 
 with open("niches.json", "r", encoding="utf-8-sig") as f:
     existing = json.load(f)
@@ -33,22 +34,35 @@ Return ONLY a raw JSON array (no markdown fences, no commentary) matching this e
 ]
 """
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={API_KEY}"
 payload = {
     "contents": [{"parts": [{"text": prompt}]}],
     "generationConfig": {"responseMimeType": "application/json"}
 }
 
-req = urllib.request.Request(
-    url,
-    data=json.dumps(payload).encode("utf-8"),
-    headers={"Content-Type": "application/json"}
-)
+raw_text = None
+last_error = ""
 
-with urllib.request.urlopen(req) as resp:
-    result = json.loads(resp.read().decode("utf-8"))
+for model in ["gemini-2.5-flash", "gemini-2.5-flash-lite"]:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={API_KEY}"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(req) as resp:
+            result = json.loads(resp.read().decode("utf-8"))
+            raw_text = result["candidates"][0]["content"]["parts"][0]["text"]
+            print(f"Successfully generated using {model}")
+            break
+    except urllib.error.HTTPError as e:
+        err_body = e.read().decode("utf-8", errors="ignore")
+        last_error = f"{model} failed with HTTP {e.code}: {err_body}"
+        print(last_error)
 
-raw_text = result["candidates"][0]["content"]["parts"][0]["text"]
+if not raw_text:
+    raise RuntimeError(f"All Gemini models failed. Details -> {last_error}")
+
 new_items = json.loads(raw_text)
 
 added = 0
