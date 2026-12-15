@@ -2,7 +2,7 @@
 import os
 
 OUTPUT_DIR = "dist"
-BASE_URL = "https://your-site.pages.dev"
+BASE_URL = "https://auto-calc-engine.pages.dev"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
