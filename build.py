@@ -52,7 +52,7 @@ for item in niches:
 index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free US Business & Finance Calculators</title></head>
+<title>Free US Business & Finance Calculators</title></head><meta name="google-site-verification" ... />
 <body style="background:#09090b;color:#fafafa;font-family:sans-serif;max-width:720px;margin:0 auto;padding:40px 16px;">
 <h1 style="font-size:32px;margin-bottom:8px;">Business & Unit Economics Calculators</h1>
 <p style="color:#a1a1aa;margin-bottom:32px;">Free, instant financial tools for e-commerce founders, SaaS operators, and consultants.</p>
