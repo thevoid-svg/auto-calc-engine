@@ -52,12 +52,9 @@ for item in niches:
 index_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free US Business & Finance Calculators</title></head><meta name="google-site-verification" ... />
-<body style="background:#09090b;color:#fafafa;font-family:sans-serif;max-width:720px;margin:0 auto;padding:40px 16px;">
-<h1 style="font-size:32px;margin-bottom:8px;">Business & Unit Economics Calculators</h1>
-<p style="color:#a1a1aa;margin-bottom:32px;">Free, instant financial tools for e-commerce founders, SaaS operators, and consultants.</p>
-{''.join(index_links)}
-</body></html>"""
+<title>Free US Business & Finance Calculators</title>
+<meta name="google-site-verification" content="-uB63d083Edg6LYd8hQ7i_x4EptekHE6yhPCiweavLs" />
+</head>
 
 with open(os.path.join(OUTPUT_DIR, "index.html"), "w", encoding="utf-8") as f:
     f.write(index_html)
