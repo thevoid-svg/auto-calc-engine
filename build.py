@@ -2,7 +2,7 @@
 import os
 
 OUTPUT_DIR = "dist"
-BASE_URL = [https://auto-calc-engine.pages.dev](https://auto-calc-engine.pages.dev)
+BASE_URL = "https://auto-calc-engine.pages.dev"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -71,3 +71,5 @@ with open(os.path.join(OUTPUT_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write(sitemap_xml)
 
 print(f"Success! Generated {len(niches)} calculator pages in /{OUTPUT_DIR}")
+with open(os.path.join(OUTPUT_DIR, "google0cce7b0a63d30c5f.html"), "w", encoding="utf-8") as f:
+    f.write("google-site-verification: google0cce7b0a63d30c5f.html")
