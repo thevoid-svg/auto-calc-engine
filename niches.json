@@ -158,5 +158,79 @@
     "upsell_title": "SaaS Financial Model & Runway Forecast Template",
     "upsell_desc": "Professional Excel and Notion model built for US startups to project cash flow, headcounts, and venture fundraising milestones.",
     "upsell_price": "$39"
+  },
+  {
+    "slug": "amazon-fba-fee-margin-calculator",
+    "title": "Amazon FBA Net Margin & Profit Calculator",
+    "category": "E-Commerce Finance",
+    "description": "Calculate exact net profit per unit and total monthly earnings for Amazon FBA products after accounting for fulfillment, referral fees, and ad spend.",
+    "inputs": [
+      {
+        "id": "selling_price",
+        "label": "Retail Selling Price ($)",
+        "default": 45
+      },
+      {
+        "id": "cogs",
+        "label": "Landed COGS per Unit ($)",
+        "default": 12
+      },
+      {
+        "id": "fba_fee",
+        "label": "FBA Fulfillment Fee per Unit ($)",
+        "default": 7.5
+      },
+      {
+        "id": "referral_fee_pct",
+        "label": "Amazon Referral Fee (%)",
+        "default": 15
+      },
+      {
+        "id": "ppc_cost_per_unit",
+        "label": "PPC Ad Spend per Unit ($)",
+        "default": 6.5
+      },
+      {
+        "id": "monthly_units_sold",
+        "label": "Monthly Units Sold",
+        "default": 500
+      }
+    ],
+    "formula_js": "const referralFee = selling_price * (referral_fee_pct / 100);\nconst totalCost = cogs + fba_fee + referralFee + ppc_cost_per_unit;\nconst profitPerUnit = selling_price - totalCost;\nconst marginPct = selling_price > 0 ? (profitPerUnit / selling_price) * 100 : 0;\nconst monthlyProfit = profitPerUnit * monthly_units_sold;\nreturn {\n  primaryLabel: 'Monthly Net Profit',\n  primaryValue: '$' + monthlyProfit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),\n  secondaryLabel: 'Net Margin per Unit',\n  secondaryValue: marginPct.toFixed(1) + '%'\n};",
+    "upsell_title": "Amazon FBA Product Unit Economics & Fee Financial Model",
+    "upsell_desc": "Audit Amazon seller central statements, forecast tier fees, and calculate exact SKU-level profitability with our ready-to-use Excel template.",
+    "upsell_price": "$29"
+  },
+  {
+    "slug": "b2b-cac-payback-period-calculator",
+    "title": "B2B CAC Payback Period & Capital Efficiency Calculator",
+    "category": "B2B SaaS Finance",
+    "description": "Determine how many months it takes your B2B company to recover customer acquisition costs based on gross margin and customer revenue.",
+    "inputs": [
+      {
+        "id": "fully_loaded_cac",
+        "label": "Fully-Loaded CAC ($)",
+        "default": 4500
+      },
+      {
+        "id": "arpu_monthly",
+        "label": "Average Monthly Revenue per User ($)",
+        "default": 450
+      },
+      {
+        "id": "gross_margin_pct",
+        "label": "Gross Margin (%)",
+        "default": 82
+      },
+      {
+        "id": "monthly_churn_pct",
+        "label": "Monthly Churn Rate (%)",
+        "default": 1.8
+      }
+    ],
+    "formula_js": "const monthlyGrossProfit = arpu_monthly * (gross_margin_pct / 100);\nconst paybackMonths = monthlyGrossProfit > 0 ? fully_loaded_cac / monthlyGrossProfit : 0;\nconst ltv = monthly_churn_pct > 0 ? (monthlyGrossProfit / (monthly_churn_pct / 100)) : 0;\nconst ltvCacRatio = fully_loaded_cac > 0 ? ltv / fully_loaded_cac : 0;\nreturn {\n  primaryLabel: 'CAC Payback Period',\n  primaryValue: paybackMonths.toFixed(1) + ' Months',\n  secondaryLabel: 'LTV to CAC Ratio',\n  secondaryValue: ltvCacRatio.toFixed(2) + 'x'\n};",
+    "upsell_title": "B2B Unit Economics & SaaS Capital Efficiency Dashboard",
+    "upsell_desc": "Benchmark your payback periods, cohort retention, and sales efficiency ratios with our board-ready financial template.",
+    "upsell_price": "$39"
   }
 ]
