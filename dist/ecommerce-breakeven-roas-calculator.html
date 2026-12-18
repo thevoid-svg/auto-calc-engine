@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head><meta name="google-site-verification" content="-uB63d083Edg6LYd8hQ7i_x4EptekHE6yhPCiweavLs" />
   <meta charset="UTF-8" />
@@ -44,21 +44,21 @@
     <p class="subtitle">Calculate your exact breakeven Return on Ad Spend (ROAS) and maximum allowable Cost Per Acquisition (CPA) for profitable ad campaigns.</p>
     <div class="grid">
       <div class="card">
-        <div class="input-group">
+        <div class="field">
           <label for="retail_price">Average Retail Price ($)</label>
-          <input type="number" id="retail_price" value="75" step="any" />
+          <input type="number" id="retail_price" value="75" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="cogs">Cost of Goods Sold per Unit ($)</label>
-          <input type="number" id="cogs" value="22" step="any" />
+          <input type="number" id="cogs" value="22" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="shipping_and_handling">Shipping & Fulfillment per Unit ($)</label>
-          <input type="number" id="shipping_and_handling" value="8" step="any" />
+          <input type="number" id="shipping_and_handling" value="8" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="payment_proc_fee_pct">Payment Processing Fee (%)</label>
-          <input type="number" id="payment_proc_fee_pct" value="2.9" step="any" />
+          <input type="number" id="payment_proc_fee_pct" value="2.9" step="any" oninput="calculate()">
         </div></div>
       <div class="card result-box">
         <div class="res-label" id="primary-label">Result</div>
@@ -78,12 +78,8 @@
   </div>
   <script>
     function calculate() {
-      const retail_price = parseFloat(document.getElementById('retail_price').value) || 0;
-      const cogs = parseFloat(document.getElementById('cogs').value) || 0;
-      const shipping_and_handling = parseFloat(document.getElementById('shipping_and_handling').value) || 0;
-      const payment_proc_fee_pct = parseFloat(document.getElementById('payment_proc_fee_pct').value) || 0;
-      
-      const runFormula = function() { const procFee = retail_price * (payment_proc_fee_pct / 100); const netMargin = retail_price - cogs - shipping_and_handling - procFee; const maxCpa = Math.max(0, netMargin); const breakevenRoas = maxCpa > 0 ? (retail_price / maxCpa).toFixed(2) : 'N/A'; return { primaryLabel: 'Breakeven ROAS', primaryValue: breakevenRoas + 'x', secondaryLabel: 'Max Allowable CPA', secondaryValue: '$' + maxCpa.toFixed(2) }; };
+      {{JS_EXTRACT_INPUTS}}
+      const runFormula = function() { {{FORMULA_JS}} };
       const out = runFormula();
       document.getElementById('primary-label').innerText = out.primaryLabel;
       document.getElementById('primary-value').innerText = out.primaryValue;

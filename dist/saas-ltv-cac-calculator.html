@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head><meta name="google-site-verification" content="-uB63d083Edg6LYd8hQ7i_x4EptekHE6yhPCiweavLs" />
   <meta charset="UTF-8" />
@@ -44,21 +44,21 @@
     <p class="subtitle">Measure customer lifetime value, acquisition efficiency, and payback period in months.</p>
     <div class="grid">
       <div class="card">
-        <div class="input-group">
+        <div class="field">
           <label for="arpu">Monthly Revenue per User / ARPU ($)</label>
-          <input type="number" id="arpu" value="49" step="any" />
+          <input type="number" id="arpu" value="49" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="gross_margin">Gross Margin (%)</label>
-          <input type="number" id="gross_margin" value="80" step="any" />
+          <input type="number" id="gross_margin" value="80" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="churn">Monthly Churn Rate (%)</label>
-          <input type="number" id="churn" value="4.5" step="any" />
+          <input type="number" id="churn" value="4.5" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="cac">Customer Acquisition Cost / CAC ($)</label>
-          <input type="number" id="cac" value="220" step="any" />
+          <input type="number" id="cac" value="220" step="any" oninput="calculate()">
         </div></div>
       <div class="card result-box">
         <div class="res-label" id="primary-label">Result</div>
@@ -78,12 +78,8 @@
   </div>
   <script>
     function calculate() {
-      const arpu = parseFloat(document.getElementById('arpu').value) || 0;
-      const gross_margin = parseFloat(document.getElementById('gross_margin').value) || 0;
-      const churn = parseFloat(document.getElementById('churn').value) || 0;
-      const cac = parseFloat(document.getElementById('cac').value) || 0;
-      
-      const runFormula = function() { const ltv = churn > 0 ? (arpu * (gross_margin / 100)) / (churn / 100) : 0; const ratio = cac > 0 ? ltv / cac : 0; return { primaryLabel: 'LTV : CAC Ratio', primaryValue: ratio.toFixed(2) + 'x', secondaryLabel: 'Customer Lifetime Value (LTV)', secondaryValue: '$' + Math.round(ltv).toLocaleString() }; };
+      {{JS_EXTRACT_INPUTS}}
+      const runFormula = function() { {{FORMULA_JS}} };
       const out = runFormula();
       document.getElementById('primary-label').innerText = out.primaryLabel;
       document.getElementById('primary-value').innerText = out.primaryValue;

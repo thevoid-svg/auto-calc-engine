@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head><meta name="google-site-verification" content="-uB63d083Edg6LYd8hQ7i_x4EptekHE6yhPCiweavLs" />
   <meta charset="UTF-8" />
@@ -44,29 +44,29 @@
     <p class="subtitle">Calculate exact net profit per unit and total monthly earnings for Amazon FBA products after accounting for fulfillment, referral fees, and ad spend.</p>
     <div class="grid">
       <div class="card">
-        <div class="input-group">
+        <div class="field">
           <label for="selling_price">Retail Selling Price ($)</label>
-          <input type="number" id="selling_price" value="45" step="any" />
+          <input type="number" id="selling_price" value="45" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="cogs">Landed COGS per Unit ($)</label>
-          <input type="number" id="cogs" value="12" step="any" />
+          <input type="number" id="cogs" value="12" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="fba_fee">FBA Fulfillment Fee per Unit ($)</label>
-          <input type="number" id="fba_fee" value="7.5" step="any" />
+          <input type="number" id="fba_fee" value="7.5" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="referral_fee_pct">Amazon Referral Fee (%)</label>
-          <input type="number" id="referral_fee_pct" value="15" step="any" />
+          <input type="number" id="referral_fee_pct" value="15" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="ppc_cost_per_unit">PPC Ad Spend per Unit ($)</label>
-          <input type="number" id="ppc_cost_per_unit" value="6.5" step="any" />
+          <input type="number" id="ppc_cost_per_unit" value="6.5" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="monthly_units_sold">Monthly Units Sold</label>
-          <input type="number" id="monthly_units_sold" value="500" step="any" />
+          <input type="number" id="monthly_units_sold" value="500" step="any" oninput="calculate()">
         </div></div>
       <div class="card result-box">
         <div class="res-label" id="primary-label">Result</div>
@@ -86,24 +86,8 @@
   </div>
   <script>
     function calculate() {
-      const selling_price = parseFloat(document.getElementById('selling_price').value) || 0;
-      const cogs = parseFloat(document.getElementById('cogs').value) || 0;
-      const fba_fee = parseFloat(document.getElementById('fba_fee').value) || 0;
-      const referral_fee_pct = parseFloat(document.getElementById('referral_fee_pct').value) || 0;
-      const ppc_cost_per_unit = parseFloat(document.getElementById('ppc_cost_per_unit').value) || 0;
-      const monthly_units_sold = parseFloat(document.getElementById('monthly_units_sold').value) || 0;
-      
-      const runFormula = function() { const referralFee = selling_price * (referral_fee_pct / 100);
-const totalCost = cogs + fba_fee + referralFee + ppc_cost_per_unit;
-const profitPerUnit = selling_price - totalCost;
-const marginPct = selling_price > 0 ? (profitPerUnit / selling_price) * 100 : 0;
-const monthlyProfit = profitPerUnit * monthly_units_sold;
-return {
-  primaryLabel: 'Monthly Net Profit',
-  primaryValue: '$' + monthlyProfit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-  secondaryLabel: 'Net Margin per Unit',
-  secondaryValue: marginPct.toFixed(1) + '%'
-}; };
+      {{JS_EXTRACT_INPUTS}}
+      const runFormula = function() { {{FORMULA_JS}} };
       const out = runFormula();
       document.getElementById('primary-label').innerText = out.primaryLabel;
       document.getElementById('primary-value').innerText = out.primaryValue;

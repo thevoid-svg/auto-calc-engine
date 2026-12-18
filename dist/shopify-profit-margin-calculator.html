@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head><meta name="google-site-verification" content="-uB63d083Edg6LYd8hQ7i_x4EptekHE6yhPCiweavLs" />
   <meta charset="UTF-8" />
@@ -44,21 +44,21 @@
     <p class="subtitle">Calculate true net profit per order after Shopify fees, COGS, shipping, and ad spend.</p>
     <div class="grid">
       <div class="card">
-        <div class="input-group">
+        <div class="field">
           <label for="price">Selling Price ($)</label>
-          <input type="number" id="price" value="49.99" step="any" />
+          <input type="number" id="price" value="49.99" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="cogs">Product Cost / COGS ($)</label>
-          <input type="number" id="cogs" value="14.5" step="any" />
+          <input type="number" id="cogs" value="14.5" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="shipping">Shipping & Packaging ($)</label>
-          <input type="number" id="shipping" value="5.0" step="any" />
+          <input type="number" id="shipping" value="5.0" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="ad_spend">Ad Spend per Sale / CPA ($)</label>
-          <input type="number" id="ad_spend" value="12.0" step="any" />
+          <input type="number" id="ad_spend" value="12.0" step="any" oninput="calculate()">
         </div></div>
       <div class="card result-box">
         <div class="res-label" id="primary-label">Result</div>
@@ -78,12 +78,8 @@
   </div>
   <script>
     function calculate() {
-      const price = parseFloat(document.getElementById('price').value) || 0;
-      const cogs = parseFloat(document.getElementById('cogs').value) || 0;
-      const shipping = parseFloat(document.getElementById('shipping').value) || 0;
-      const ad_spend = parseFloat(document.getElementById('ad_spend').value) || 0;
-      
-      const runFormula = function() { const fee = (price * 0.029) + 0.30; const profit = price - cogs - shipping - ad_spend - fee; const margin = price > 0 ? (profit / price) * 100 : 0; return { primaryLabel: 'Net Profit per Order', primaryValue: '$' + profit.toFixed(2), secondaryLabel: 'Net Profit Margin', secondaryValue: margin.toFixed(1) + '%' }; };
+      {{JS_EXTRACT_INPUTS}}
+      const runFormula = function() { {{FORMULA_JS}} };
       const out = runFormula();
       document.getElementById('primary-label').innerText = out.primaryLabel;
       document.getElementById('primary-value').innerText = out.primaryValue;

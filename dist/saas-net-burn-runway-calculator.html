@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head><meta name="google-site-verification" content="-uB63d083Edg6LYd8hQ7i_x4EptekHE6yhPCiweavLs" />
   <meta charset="UTF-8" />
@@ -44,21 +44,21 @@
     <p class="subtitle">Determine your startup's monthly net burn rate and total remaining cash runway in months to plan funding rounds accurately.</p>
     <div class="grid">
       <div class="card">
-        <div class="input-group">
+        <div class="field">
           <label for="current_cash_balance">Current Cash Balance ($)</label>
-          <input type="number" id="current_cash_balance" value="500000" step="any" />
+          <input type="number" id="current_cash_balance" value="500000" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="monthly_revenue">Monthly Recurring Revenue ($)</label>
-          <input type="number" id="monthly_revenue" value="35000" step="any" />
+          <input type="number" id="monthly_revenue" value="35000" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="monthly_payroll">Monthly Payroll & Benefits ($)</label>
-          <input type="number" id="monthly_payroll" value="45000" step="any" />
+          <input type="number" id="monthly_payroll" value="45000" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="monthly_software_ops">Software & Operating Expenses ($)</label>
-          <input type="number" id="monthly_software_ops" value="12000" step="any" />
+          <input type="number" id="monthly_software_ops" value="12000" step="any" oninput="calculate()">
         </div></div>
       <div class="card result-box">
         <div class="res-label" id="primary-label">Result</div>
@@ -78,12 +78,8 @@
   </div>
   <script>
     function calculate() {
-      const current_cash_balance = parseFloat(document.getElementById('current_cash_balance').value) || 0;
-      const monthly_revenue = parseFloat(document.getElementById('monthly_revenue').value) || 0;
-      const monthly_payroll = parseFloat(document.getElementById('monthly_payroll').value) || 0;
-      const monthly_software_ops = parseFloat(document.getElementById('monthly_software_ops').value) || 0;
-      
-      const runFormula = function() { const totalExpenses = monthly_payroll + monthly_software_ops; const netBurn = totalExpenses - monthly_revenue; const runwayMonths = netBurn > 0 ? (current_cash_balance / netBurn).toFixed(1) : 'Profitable'; return { primaryLabel: 'Cash Runway', primaryValue: runwayMonths === 'Profitable' ? 'Profitable (∞)' : runwayMonths + ' Months', secondaryLabel: 'Net Monthly Burn', secondaryValue: '$' + (netBurn > 0 ? netBurn.toFixed(2) : '0.00') }; };
+      {{JS_EXTRACT_INPUTS}}
+      const runFormula = function() { {{FORMULA_JS}} };
       const out = runFormula();
       document.getElementById('primary-label').innerText = out.primaryLabel;
       document.getElementById('primary-value').innerText = out.primaryValue;

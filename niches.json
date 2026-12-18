@@ -232,5 +232,64 @@
     "upsell_title": "B2B Unit Economics & SaaS Capital Efficiency Dashboard",
     "upsell_desc": "Benchmark your payback periods, cohort retention, and sales efficiency ratios with our board-ready financial template.",
     "upsell_price": "$39"
+  },
+  {
+    "slug": "inventory-holding-cost-calculator",
+    "title": "Inventory Holding Cost & Carrying Fee Calculator",
+    "category": "Ecommerce Operations",
+    "description": "Calculate total annual carrying costs, storage overhead, and inventory turnover ratio to optimize retail cash flow.",
+    "inputs": [
+      {
+        "id": "avg_inventory_val",
+        "label": "Average Inventory Value ($)",
+        "default": 100000
+      },
+      {
+        "id": "holding_cost_pct",
+        "label": "Total Carrying Cost Rate (%)",
+        "default": 25
+      },
+      {
+        "id": "annual_cogs",
+        "label": "Annual Cost of Goods Sold ($)",
+        "default": 400000
+      }
+    ],
+    "formula_js": "const annualCost = avg_inventory_val * (holding_cost_pct / 100); const turns = annual_cogs > 0 ? (annual_cogs / avg_inventory_val).toFixed(2) : '0'; return { primaryLabel: 'Annual Carrying Cost', primaryValue: '$' + Math.round(annualCost).toLocaleString(), secondaryLabel: 'Inventory Turnover Ratio', secondaryValue: turns + 'x' };",
+    "upsell_title": "Pro Inventory & Cash Flow Planner (Excel + Notion)",
+    "upsell_desc": "Automate stock reorder points, track carrying costs across multi-warehouse setups, and prevent tied-up working capital.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "saas-net-revenue-retention-calculator",
+    "title": "SaaS Net Revenue Retention (NRR) Calculator",
+    "category": "B2B SaaS Metrics",
+    "description": "Measure cohort net revenue retention (NRR) and MRR expansion rate for US investor reporting and growth benchmarking.",
+    "inputs": [
+      {
+        "id": "starting_mrr",
+        "label": "Starting Period MRR ($)",
+        "default": 50000
+      },
+      {
+        "id": "expansion_mrr",
+        "label": "Expansion & Upsell MRR ($)",
+        "default": 6000
+      },
+      {
+        "id": "churned_mrr",
+        "label": "Churned MRR ($)",
+        "default": 2000
+      },
+      {
+        "id": "contraction_mrr",
+        "label": "Contraction MRR ($)",
+        "default": 1000
+      }
+    ],
+    "formula_js": "const endingMrr = starting_mrr + expansion_mrr - churned_mrr - contraction_mrr; const nrr = starting_mrr > 0 ? ((endingMrr / starting_mrr) * 100).toFixed(1) : '0.0'; const netChange = expansion_mrr - churned_mrr - contraction_mrr; const formattedChange = (netChange >= 0 ? '+$' : '-$') + Math.abs(netChange).toLocaleString(); return { primaryLabel: 'Net Revenue Retention (NRR)', primaryValue: nrr + '%', secondaryLabel: 'Net MRR Change', secondaryValue: formattedChange };",
+    "upsell_title": "SaaS Retention & Cohort Financial Model",
+    "upsell_desc": "Track logo churn, net dollar retention, and ARR expansion projections with ready-to-present board deck templates.",
+    "upsell_price": "$29"
   }
 ]

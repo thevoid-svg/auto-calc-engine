@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head><meta name="google-site-verification" content="-uB63d083Edg6LYd8hQ7i_x4EptekHE6yhPCiweavLs" />
   <meta charset="UTF-8" />
@@ -44,21 +44,21 @@
     <p class="subtitle">Determine how many months it takes your B2B company to recover customer acquisition costs based on gross margin and customer revenue.</p>
     <div class="grid">
       <div class="card">
-        <div class="input-group">
+        <div class="field">
           <label for="fully_loaded_cac">Fully-Loaded CAC ($)</label>
-          <input type="number" id="fully_loaded_cac" value="4500" step="any" />
+          <input type="number" id="fully_loaded_cac" value="4500" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="arpu_monthly">Average Monthly Revenue per User ($)</label>
-          <input type="number" id="arpu_monthly" value="450" step="any" />
+          <input type="number" id="arpu_monthly" value="450" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="gross_margin_pct">Gross Margin (%)</label>
-          <input type="number" id="gross_margin_pct" value="82" step="any" />
+          <input type="number" id="gross_margin_pct" value="82" step="any" oninput="calculate()">
         </div>
-        <div class="input-group">
+        <div class="field">
           <label for="monthly_churn_pct">Monthly Churn Rate (%)</label>
-          <input type="number" id="monthly_churn_pct" value="1.8" step="any" />
+          <input type="number" id="monthly_churn_pct" value="1.8" step="any" oninput="calculate()">
         </div></div>
       <div class="card result-box">
         <div class="res-label" id="primary-label">Result</div>
@@ -78,21 +78,8 @@
   </div>
   <script>
     function calculate() {
-      const fully_loaded_cac = parseFloat(document.getElementById('fully_loaded_cac').value) || 0;
-      const arpu_monthly = parseFloat(document.getElementById('arpu_monthly').value) || 0;
-      const gross_margin_pct = parseFloat(document.getElementById('gross_margin_pct').value) || 0;
-      const monthly_churn_pct = parseFloat(document.getElementById('monthly_churn_pct').value) || 0;
-      
-      const runFormula = function() { const monthlyGrossProfit = arpu_monthly * (gross_margin_pct / 100);
-const paybackMonths = monthlyGrossProfit > 0 ? fully_loaded_cac / monthlyGrossProfit : 0;
-const ltv = monthly_churn_pct > 0 ? (monthlyGrossProfit / (monthly_churn_pct / 100)) : 0;
-const ltvCacRatio = fully_loaded_cac > 0 ? ltv / fully_loaded_cac : 0;
-return {
-  primaryLabel: 'CAC Payback Period',
-  primaryValue: paybackMonths.toFixed(1) + ' Months',
-  secondaryLabel: 'LTV to CAC Ratio',
-  secondaryValue: ltvCacRatio.toFixed(2) + 'x'
-}; };
+      {{JS_EXTRACT_INPUTS}}
+      const runFormula = function() { {{FORMULA_JS}} };
       const out = runFormula();
       document.getElementById('primary-label').innerText = out.primaryLabel;
       document.getElementById('primary-value').innerText = out.primaryValue;
