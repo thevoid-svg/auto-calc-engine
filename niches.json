@@ -291,5 +291,74 @@
     "upsell_title": "SaaS Retention & Cohort Financial Model",
     "upsell_desc": "Track logo churn, net dollar retention, and ARR expansion projections with ready-to-present board deck templates.",
     "upsell_price": "$29"
+  },
+  {
+    "slug": "b2b-cash-conversion-cycle-calculator",
+    "title": "B2B Cash Conversion Cycle (CCC) & Working Capital Calculator",
+    "category": "Cash Flow",
+    "description": "Calculate your business cash conversion cycle in days and estimate total working capital tied up in operations.",
+    "inputs": [
+      {
+        "id": "days_inventory_outstanding",
+        "label": "Days Inventory Outstanding (DIO)",
+        "default": 45
+      },
+      {
+        "id": "days_sales_outstanding",
+        "label": "Days Sales Outstanding (DSO)",
+        "default": 40
+      },
+      {
+        "id": "days_payable_outstanding",
+        "label": "Days Payable Outstanding (DPO)",
+        "default": 30
+      },
+      {
+        "id": "annual_cogs",
+        "label": "Annual Cost of Goods Sold ($)",
+        "default": 2000000
+      }
+    ],
+    "formula_js": "const ccc = days_inventory_outstanding + days_sales_outstanding - days_payable_outstanding; const dailyCogs = annual_cogs / 365; const tiedUpCapital = Math.round(dailyCogs * ccc); return { primaryLabel: 'Cash Conversion Cycle', primaryValue: ccc.toFixed(0) + ' Days', secondaryLabel: 'Trapped Working Capital', secondaryValue: '$' + tiedUpCapital.toLocaleString('en-US') };",
+    "upsell_title": "B2B Working Capital & Cash Flow Forecasting Model",
+    "upsell_desc": "Optimize your accounts receivable, inventory turns, and vendor payment schedules to unlock working capital.",
+    "upsell_price": "$29"
+  },
+  {
+    "slug": "ecommerce-return-rate-impact-calculator",
+    "title": "E-commerce Product Return Rate & Profit Loss Calculator",
+    "category": "E-commerce Finance",
+    "description": "Determine the true financial cost of customer returns on net margin and monthly earnings.",
+    "inputs": [
+      {
+        "id": "monthly_orders",
+        "label": "Monthly Order Volume",
+        "default": 1000
+      },
+      {
+        "id": "average_order_value",
+        "label": "Average Order Value ($)",
+        "default": 85
+      },
+      {
+        "id": "return_rate_percent",
+        "label": "Product Return Rate (%)",
+        "default": 12
+      },
+      {
+        "id": "resellable_inventory_percent",
+        "label": "Resellable Returned Stock (%)",
+        "default": 70
+      },
+      {
+        "id": "return_shipping_cost",
+        "label": "Avg Return Shipping & Restock Cost ($)",
+        "default": 9
+      }
+    ],
+    "formula_js": "const totalReturns = monthly_orders * (return_rate_percent / 100); const grossReturnedRevenue = totalReturns * average_order_value; const nonResellableLoss = grossReturnedRevenue * (1 - resellable_inventory_percent / 100); const shippingProcessingLoss = totalReturns * return_shipping_cost; const totalMonthlyReturnCost = nonResellableLoss + shippingProcessingLoss; const totalMonthlyRevenue = monthly_orders * average_order_value; const marginErosion = totalMonthlyRevenue > 0 ? (totalMonthlyReturnCost / totalMonthlyRevenue) * 100 : 0; return { primaryLabel: 'Monthly Return Loss', primaryValue: '$' + Math.round(totalMonthlyReturnCost).toLocaleString('en-US'), secondaryLabel: 'Margin Erosion Impact', secondaryValue: marginErosion.toFixed(2) + '%' };",
+    "upsell_title": "D2C Return Logistics & Margin Recovery Model",
+    "upsell_desc": "Identify high-return SKUs and calculate exact restocking thresholds to stop bottom-line margin erosion.",
+    "upsell_price": "$24"
   }
 ]
