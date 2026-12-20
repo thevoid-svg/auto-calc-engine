@@ -360,5 +360,74 @@
     "upsell_title": "D2C Return Logistics & Margin Recovery Model",
     "upsell_desc": "Identify high-return SKUs and calculate exact restocking thresholds to stop bottom-line margin erosion.",
     "upsell_price": "$24"
+  },
+  {
+    "slug": "ecommerce-chargeback-prevention-roi-calculator",
+    "title": "E-Commerce Chargeback & Payment Fraud Loss Calculator",
+    "category": "E-Commerce Finance",
+    "description": "Calculate the true monthly cost of payment chargebacks, lost merchandise, and dispute fees for your US online store.",
+    "inputs": [
+      {
+        "id": "monthly_orders",
+        "label": "Monthly Order Volume",
+        "default": 2000
+      },
+      {
+        "id": "avg_order_value",
+        "label": "Average Order Value ($)",
+        "default": 75
+      },
+      {
+        "id": "chargeback_rate_pct",
+        "label": "Chargeback Rate (%)",
+        "default": 1.2
+      },
+      {
+        "id": "dispute_fee",
+        "label": "Dispute Fee per Chargeback ($)",
+        "default": 15
+      },
+      {
+        "id": "cogs_pct",
+        "label": "COGS Percentage (%)",
+        "default": 30
+      }
+    ],
+    "formula_js": "const totalDisputes = monthly_orders * (chargeback_rate_pct / 100); const lostRevenue = totalDisputes * avg_order_value; const lostFees = totalDisputes * dispute_fee; const totalMonthlyLoss = lostRevenue + lostFees; const netMarginLoss = (totalDisputes * avg_order_value * (1 - cogs_pct / 100)) + lostFees; return { primaryLabel: 'Total Monthly Chargeback Cost', primaryValue: '$' + totalMonthlyLoss.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), secondaryLabel: 'Annual Net Margin Loss', secondaryValue: '$' + (netMarginLoss * 12).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) };",
+    "upsell_title": "E-Commerce Fraud Prevention & Dispute Audit Toolkit",
+    "upsell_desc": "Streamline chargeback representment and track dispute recovery ROI with our ready-to-use spreadsheet models.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "b2b-sales-commission-quota-calculator",
+    "title": "B2B Sales Commission & Compensation Economics Calculator",
+    "category": "B2B Revenue Planning",
+    "description": "Evaluate account executive total compensation, quota-to-OTE ratios, and sales labor cost percentages for B2B revenue teams.",
+    "inputs": [
+      {
+        "id": "base_salary",
+        "label": "AE Annual Base Salary ($)",
+        "default": 80000
+      },
+      {
+        "id": "target_variable",
+        "label": "Target Variable / Commission ($)",
+        "default": 80000
+      },
+      {
+        "id": "annual_quota",
+        "label": "Annual Quota Target ($)",
+        "default": 800000
+      },
+      {
+        "id": "attainment_pct",
+        "label": "Expected Quota Attainment (%)",
+        "default": 90
+      }
+    ],
+    "formula_js": "const actualARR = annual_quota * (attainment_pct / 100); const variableEarned = target_variable * (attainment_pct / 100); const totalComp = base_salary + variableEarned; const salesLaborPct = actualARR > 0 ? (totalComp / actualARR) * 100 : 0; return { primaryLabel: 'Sales Labor Cost Ratio', primaryValue: salesLaborPct.toFixed(1) + '%', secondaryLabel: 'Projected AE Total Compensation', secondaryValue: '$' + totalComp.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) };",
+    "upsell_title": "B2B Sales Capacity & Compensation Planning Model",
+    "upsell_desc": "Structure rep tiers, commission accelerators, and quota capacity plans for high-growth B2B sales organizations.",
+    "upsell_price": "$29"
   }
 ]
