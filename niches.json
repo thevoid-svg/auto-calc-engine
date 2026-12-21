@@ -429,5 +429,79 @@
     "upsell_title": "B2B Sales Capacity & Compensation Planning Model",
     "upsell_desc": "Structure rep tiers, commission accelerators, and quota capacity plans for high-growth B2B sales organizations.",
     "upsell_price": "$29"
+  },
+  {
+    "slug": "ecommerce-3pl-vs-in-house-calculator",
+    "title": "3PL vs In-House Fulfillment Cost Calculator",
+    "category": "E-commerce Operations",
+    "description": "Compare monthly warehouse and labor expenses against 3PL pick-and-pack rates to identify your most profitable fulfillment strategy.",
+    "inputs": [
+      {
+        "id": "monthly_orders",
+        "label": "Monthly Order Volume",
+        "default": 1500
+      },
+      {
+        "id": "inhouse_rent",
+        "label": "In-House Monthly Warehouse Rent ($)",
+        "default": 3500
+      },
+      {
+        "id": "inhouse_labor",
+        "label": "In-House Monthly Payroll & Staffing ($)",
+        "default": 6000
+      },
+      {
+        "id": "inhouse_supplies",
+        "label": "Packaging Cost per Order ($)",
+        "default": 1.75
+      },
+      {
+        "id": "tpl_pick_pack",
+        "label": "3PL Pick & Pack Fee per Order ($)",
+        "default": 4.5
+      },
+      {
+        "id": "tpl_storage",
+        "label": "3PL Monthly Storage Fee ($)",
+        "default": 1200
+      }
+    ],
+    "formula_js": "const inhouse_total = inhouse_rent + inhouse_labor + (monthly_orders * inhouse_supplies); const tpl_total = tpl_storage + (monthly_orders * tpl_pick_pack); const diff = inhouse_total - tpl_total; const winner = diff > 0 ? '3PL Saves' : 'In-House Saves'; const savings = Math.abs(diff); return { primaryLabel: 'Monthly Net Difference (' + winner + ')', primaryValue: '$' + Math.round(savings).toLocaleString('en-US'), secondaryLabel: 'Total In-House vs 3PL Expense', secondaryValue: '$' + Math.round(inhouse_total).toLocaleString('en-US') + ' vs $' + Math.round(tpl_total).toLocaleString('en-US') };",
+    "upsell_title": "3PL RFP & Unit Economics Financial Model",
+    "upsell_desc": "Audit 3PL fee proposals, calculate shipping zone markups, and model fulfillment scale thresholds in Excel.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "b2b-sales-pipeline-velocity-calculator",
+    "title": "B2B Pipeline Velocity & Revenue Calculator",
+    "category": "Revenue Operations",
+    "description": "Measure the dollar velocity of your B2B sales pipeline per day to forecast expected monthly recurring revenue.",
+    "inputs": [
+      {
+        "id": "qualified_opps",
+        "label": "Open Qualified Opportunities",
+        "default": 40
+      },
+      {
+        "id": "avg_deal_size",
+        "label": "Average Deal Value ($)",
+        "default": 25000
+      },
+      {
+        "id": "win_rate",
+        "label": "Opportunity Win Rate (%)",
+        "default": 25
+      },
+      {
+        "id": "sales_cycle_days",
+        "label": "Average Sales Cycle (Days)",
+        "default": 60
+      }
+    ],
+    "formula_js": "const win_rate_dec = win_rate / 100; const daily_velocity = sales_cycle_days > 0 ? (qualified_opps * avg_deal_size * win_rate_dec) / sales_cycle_days : 0; const monthly_revenue = daily_velocity * 30; return { primaryLabel: 'Daily Pipeline Velocity', primaryValue: '$' + Math.round(daily_velocity).toLocaleString('en-US') + '/day', secondaryLabel: 'Projected 30-Day Revenue', secondaryValue: '$' + Math.round(monthly_revenue).toLocaleString('en-US') };",
+    "upsell_title": "B2B Sales Capacity & Pipeline Velocity Tracker",
+    "upsell_desc": "Forecast quarterly revenue, track rep quota attainment, and spot pipeline bottlenecks in Notion and Excel.",
+    "upsell_price": "$24"
   }
 ]
