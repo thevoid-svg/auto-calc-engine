@@ -503,5 +503,74 @@
     "upsell_title": "B2B Sales Capacity & Pipeline Velocity Tracker",
     "upsell_desc": "Forecast quarterly revenue, track rep quota attainment, and spot pipeline bottlenecks in Notion and Excel.",
     "upsell_price": "$24"
+  },
+  {
+    "slug": "b2b-early-payment-discount-roi-calculator",
+    "title": "B2B Early Payment Discount ROI Calculator",
+    "category": "B2B Finance",
+    "description": "Calculate the effective annualized return (APR) of taking early payment vendor discounts like 2/10 Net 30 versus keeping cash in hand.",
+    "inputs": [
+      {
+        "id": "invoice_amount",
+        "label": "Invoice Amount ($)",
+        "default": 50000
+      },
+      {
+        "id": "discount_percent",
+        "label": "Discount offered (%)",
+        "default": 2
+      },
+      {
+        "id": "discount_days",
+        "label": "Discount Period (Days)",
+        "default": 10
+      },
+      {
+        "id": "full_payment_days",
+        "label": "Full Term Due (Days)",
+        "default": 30
+      }
+    ],
+    "formula_js": "const discountAmount = invoice_amount * (discount_percent / 100); const daysSaved = Math.max(1, full_payment_days - discount_days); const annualizedRate = ((discount_percent / (100 - discount_percent)) * (365 / daysSaved)) * 100; return { primaryLabel: 'Effective Annualized APR ROI', primaryValue: annualizedRate.toFixed(2) + '%', secondaryLabel: 'Cash Discount Savings', secondaryValue: '$' + discountAmount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) };",
+    "upsell_title": "B2B Cash Flow & Accounts Payable Optimization Toolkit",
+    "upsell_desc": "Maximize working capital with pre-built financial models for early payment discount strategy and vendor negotiation templates.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "ecommerce-cart-abandonment-recovery-calculator",
+    "title": "E-Commerce Cart Abandonment Recovery Calculator",
+    "category": "E-Commerce Growth",
+    "description": "Estimate monthly and annual revenue potential unlocked by optimizing checkout recovery sequences and email automations.",
+    "inputs": [
+      {
+        "id": "monthly_sessions",
+        "label": "Monthly Store Traffic (Sessions)",
+        "default": 50000
+      },
+      {
+        "id": "add_to_cart_rate",
+        "label": "Add to Cart Rate (%)",
+        "default": 8
+      },
+      {
+        "id": "cart_abandonment_rate",
+        "label": "Cart Abandonment Rate (%)",
+        "default": 70
+      },
+      {
+        "id": "average_order_value",
+        "label": "Average Order Value ($)",
+        "default": 85
+      },
+      {
+        "id": "recovery_email_conversion_rate",
+        "label": "Abandoned Cart Recovery Rate (%)",
+        "default": 5
+      }
+    ],
+    "formula_js": "const totalCarts = monthly_sessions * (add_to_cart_rate / 100); const abandonedCarts = totalCarts * (cart_abandonment_rate / 100); const recoveredOrders = abandonedCarts * (recovery_email_conversion_rate / 100); const monthlyRecoveredRevenue = recoveredOrders * average_order_value; const annualRecoveredRevenue = monthlyRecoveredRevenue * 12; return { primaryLabel: 'Monthly Recovered Revenue', primaryValue: '$' + monthlyRecoveredRevenue.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}), secondaryLabel: 'Annual Revenue Impact', secondaryValue: '$' + annualRecoveredRevenue.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) };",
+    "upsell_title": "E-Commerce Lifecycle & Retention Revenue Planner",
+    "upsell_desc": "Benchmark your store metrics and deploy ready-to-use SMS & email recovery flow frameworks in Notion.",
+    "upsell_price": "$17"
   }
 ]
