@@ -572,5 +572,79 @@
     "upsell_title": "E-Commerce Lifecycle & Retention Revenue Planner",
     "upsell_desc": "Benchmark your store metrics and deploy ready-to-use SMS & email recovery flow frameworks in Notion.",
     "upsell_price": "$17"
+  },
+  {
+    "slug": "ecommerce-free-shipping-threshold-calculator",
+    "title": "E-Commerce Free Shipping Threshold & AOV Profit Calculator",
+    "category": "E-Commerce",
+    "description": "Calculate the optimal free shipping dollar threshold to lift Average Order Value (AOV) and maximize net profitability.",
+    "inputs": [
+      {
+        "id": "current_aov",
+        "label": "Current Average Order Value ($)",
+        "default": 65
+      },
+      {
+        "id": "monthly_orders",
+        "label": "Monthly Order Volume",
+        "default": 1200
+      },
+      {
+        "id": "avg_shipping_cost",
+        "label": "Avg Shipping Cost Paid by Merchant ($)",
+        "default": 7.5
+      },
+      {
+        "id": "gross_margin_pct",
+        "label": "Average Gross Margin (%)",
+        "default": 55
+      },
+      {
+        "id": "proposed_threshold",
+        "label": "Proposed Free Shipping Threshold ($)",
+        "default": 85
+      }
+    ],
+    "formula_js": "const margin = gross_margin_pct / 100; const targetUplift = proposed_threshold - current_aov; const expectedNewAov = current_aov + (targetUplift > 0 ? targetUplift * 0.35 : 0); const addedRevenuePerOrder = expectedNewAov - current_aov; const grossProfitBoostPerOrder = addedRevenuePerOrder * margin; const netProfitDeltaPerOrder = grossProfitBoostPerOrder - avg_shipping_cost; const totalMonthlyProfitDelta = netProfitDeltaPerOrder * monthly_orders; return { primaryLabel: 'Estimated Monthly Net Profit Impact', primaryValue: (totalMonthlyProfitDelta >= 0 ? '+$' : '-$') + Math.abs(Math.round(totalMonthlyProfitDelta)).toLocaleString('en-US'), secondaryLabel: 'Projected New AOV', secondaryValue: '$' + expectedNewAov.toFixed(2) };",
+    "upsell_title": "E-Commerce AOV & Cart Threshold Optimization Kit",
+    "upsell_desc": "Excel model to test variable shipping subsidies, product bundles, and tier-based discounts.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "b2b-trade-credit-cost-calculator",
+    "title": "B2B Accounts Receivable & Trade Credit Cost Calculator",
+    "category": "B2B Finance",
+    "description": "Determine the true annual capital, bad debt, and administrative cost of offering payment terms (Net 30/60/90) to clients.",
+    "inputs": [
+      {
+        "id": "annual_credit_sales",
+        "label": "Annual Credit Sales ($)",
+        "default": 2500000
+      },
+      {
+        "id": "days_sales_outstanding",
+        "label": "Days Sales Outstanding (DSO)",
+        "default": 48
+      },
+      {
+        "id": "capital_cost_pct",
+        "label": "Cost of Capital / Interest Rate (%)",
+        "default": 8.5
+      },
+      {
+        "id": "bad_debt_pct",
+        "label": "Bad Debt / Uncollectible Rate (%)",
+        "default": 1.2
+      },
+      {
+        "id": "admin_cost_annual",
+        "label": "Annual Collections & Billing Overhead ($)",
+        "default": 15000
+      }
+    ],
+    "formula_js": "const arBalance = (annual_credit_sales / 365) * days_sales_outstanding; const financingCost = arBalance * (capital_cost_pct / 100); const badDebtCost = annual_credit_sales * (bad_debt_pct / 100); const totalAnnualCost = financingCost + badDebtCost + admin_cost_annual; const effectiveCostPct = ((totalAnnualCost / annual_credit_sales) * 100).toFixed(2) + '%'; return { primaryLabel: 'Total Annual Cost of Trade Credit', primaryValue: '$' + Math.round(totalAnnualCost).toLocaleString('en-US'), secondaryLabel: 'Effective Financing Cost (% of Sales)', secondaryValue: effectiveCostPct };",
+    "upsell_title": "B2B Credit Policy & Working Capital Optimization Sheet",
+    "upsell_desc": "Notion & Excel template for setting credit limits, evaluating DSO reductions, and scoring customer risk.",
+    "upsell_price": "$24"
   }
 ]
