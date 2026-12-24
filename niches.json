@@ -646,5 +646,64 @@
     "upsell_title": "B2B Credit Policy & Working Capital Optimization Sheet",
     "upsell_desc": "Notion & Excel template for setting credit limits, evaluating DSO reductions, and scoring customer risk.",
     "upsell_price": "$24"
+  },
+  {
+    "slug": "b2b-account-based-marketing-roi-calculator",
+    "title": "B2B Account-Based Marketing (ABM) ROI Calculator (USD)",
+    "category": "B2B Marketing",
+    "description": "Calculate the net return, customer acquisition cost (CAC), and overall profitability of your targeted ABM campaigns.",
+    "inputs": [
+      {
+        "id": "total_abm_spend",
+        "label": "Total ABM Program Spend ($)",
+        "default": 50000
+      },
+      {
+        "id": "target_accounts_won",
+        "label": "Target Accounts Won (#)",
+        "default": 5
+      },
+      {
+        "id": "average_contract_value",
+        "label": "Average Annual Contract Value (ACV) ($)",
+        "default": 35000
+      }
+    ],
+    "formula_js": "const totalRevenue = target_accounts_won * average_contract_value; const netProfit = totalRevenue - total_abm_spend; const roi = total_abm_spend > 0 ? (netProfit / total_abm_spend) * 100 : 0; const cac = target_accounts_won > 0 ? total_abm_spend / target_accounts_won : 0; return { primaryLabel: 'ABM Campaign ROI', primaryValue: roi.toFixed(1) + '%', secondaryLabel: 'Cost Per Won Account (CAC)', secondaryValue: '$' + cac.toLocaleString(undefined, {minimumFractionDigits: 0, maximumFractionDigits: 0}) };",
+    "upsell_title": "B2B ABM Campaign Budget & Pipeline Tracker",
+    "upsell_desc": "Optimize your enterprise pipeline and account tiering with our ready-to-use executive Notion template.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "ecommerce-bundle-discount-margin-calculator",
+    "title": "E-Commerce Product Bundle Margin & Profitability Calculator (USD)",
+    "category": "E-Commerce",
+    "description": "Analyze how product bundles, volume discounts, and shipping subsidies impact your gross margins and net profits.",
+    "inputs": [
+      {
+        "id": "bundle_price",
+        "label": "Bundle Selling Price ($)",
+        "default": 75
+      },
+      {
+        "id": "bundle_cogs",
+        "label": "Total Bundle COGS ($)",
+        "default": 25
+      },
+      {
+        "id": "fulfillment_cost",
+        "label": "Fulfillment & Shipping Cost ($)",
+        "default": 9
+      },
+      {
+        "id": "ad_spend_per_bundle",
+        "label": "Ad Spend to Acquire Bundle ($)",
+        "default": 20
+      }
+    ],
+    "formula_js": "const totalCost = bundle_cogs + fulfillment_cost + ad_spend_per_bundle; const netProfit = bundle_price - totalCost; const margin = bundle_price > 0 ? (netProfit / bundle_price) * 100 : 0; return { primaryLabel: 'Net Profit Per Bundle', primaryValue: '$' + netProfit.toFixed(2), secondaryLabel: 'Net Profit Margin', secondaryValue: margin.toFixed(1) + '%' };",
+    "upsell_title": "E-Commerce Bundle Profitability & SKU Matrix",
+    "upsell_desc": "Identify your most profitable product pairings and bundle strategies instantly with our comprehensive Excel model.",
+    "upsell_price": "$15"
   }
 ]
