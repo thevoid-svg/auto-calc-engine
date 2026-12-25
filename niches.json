@@ -705,5 +705,74 @@
     "upsell_title": "E-Commerce Bundle Profitability & SKU Matrix",
     "upsell_desc": "Identify your most profitable product pairings and bundle strategies instantly with our comprehensive Excel model.",
     "upsell_price": "$15"
+  },
+  {
+    "slug": "b2b-invoice-factoring-apr-calculator",
+    "title": "B2B Invoice Factoring Cost & Effective APR Calculator",
+    "category": "B2B Finance",
+    "description": "Calculate the true effective annual percentage rate (APR) and total fee cost of factoring your outstanding B2B invoices.",
+    "inputs": [
+      {
+        "id": "invoice_amount",
+        "label": "Total Invoice Value ($)",
+        "default": 50000
+      },
+      {
+        "id": "advance_rate_pct",
+        "label": "Advance Rate (%)",
+        "default": 85
+      },
+      {
+        "id": "factoring_fee_pct",
+        "label": "Factoring Fee Rate (%)",
+        "default": 3
+      },
+      {
+        "id": "repayment_days",
+        "label": "Days until Payment Realized",
+        "default": 45
+      }
+    ],
+    "formula_js": "const advanceAmount = invoice_amount * (advance_rate_pct / 100); const factoringFee = invoice_amount * (factoring_fee_pct / 100); const effectiveApr = (factoringFee / advanceAmount) * (365 / Math.max(repayment_days, 1)) * 100; return { primaryLabel: 'Effective APR', primaryValue: effectiveApr.toFixed(2) + '%', secondaryLabel: 'Total Factoring Fee', secondaryValue: '$' + factoringFee.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) };",
+    "upsell_title": "B2B Working Capital & Factoring Comparison Model",
+    "upsell_desc": "Compare invoice factoring vs. bank lines of credit and PO financing to optimize short-term cash flow.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "ecommerce-landed-cost-margin-calculator",
+    "title": "E-commerce Landed Cost & Profit Margin Calculator",
+    "category": "E-commerce Finance",
+    "description": "Calculate accurate total landed cost per unit including freight, tariffs, and packaging to discover your true net profit margin.",
+    "inputs": [
+      {
+        "id": "product_unit_cost",
+        "label": "Supplier Product Cost ($)",
+        "default": 12.5
+      },
+      {
+        "id": "freight_cost_per_unit",
+        "label": "Freight & Shipping / Unit ($)",
+        "default": 3.2
+      },
+      {
+        "id": "duty_tax_pct",
+        "label": "Customs Duty / Tariff (%)",
+        "default": 7.5
+      },
+      {
+        "id": "packaging_cost_per_unit",
+        "label": "Packaging & Prep / Unit ($)",
+        "default": 1.1
+      },
+      {
+        "id": "retail_price",
+        "label": "Retail Selling Price ($)",
+        "default": 49.99
+      }
+    ],
+    "formula_js": "const dutyAmount = product_unit_cost * (duty_tax_pct / 100); const totalLandedCost = product_unit_cost + freight_cost_per_unit + dutyAmount + packaging_cost_per_unit; const profitMargin = ((retail_price - totalLandedCost) / Math.max(retail_price, 0.01)) * 100; return { primaryLabel: 'Gross Profit Margin', primaryValue: profitMargin.toFixed(2) + '%', secondaryLabel: 'Total Landed Cost / Unit', secondaryValue: '$' + totalLandedCost.toFixed(2) };",
+    "upsell_title": "E-commerce Unit Economics & Landed Cost Spreadsheet",
+    "upsell_desc": "Track multi-SKU ocean freight allocations, tariffs, and landed profit margins automatically.",
+    "upsell_price": "$17"
   }
 ]
