@@ -774,5 +774,79 @@
     "upsell_title": "E-commerce Unit Economics & Landed Cost Spreadsheet",
     "upsell_desc": "Track multi-SKU ocean freight allocations, tariffs, and landed profit margins automatically.",
     "upsell_price": "$17"
+  },
+  {
+    "slug": "b2b-sales-rep-ramp-cost-calculator",
+    "title": "B2B Sales Rep Ramp Cost & Payback Calculator",
+    "category": "Sales Operations",
+    "description": "Calculate net cash outflow and breakeven payback timeline when onboarding new B2B sales representatives.",
+    "inputs": [
+      {
+        "id": "annual_base_salary",
+        "label": "Annual Base Salary ($)",
+        "default": 80000
+      },
+      {
+        "id": "annual_ote_variable",
+        "label": "Target Variable / Commission ($)",
+        "default": 60000
+      },
+      {
+        "id": "monthly_quota",
+        "label": "Full Monthly Quota ($)",
+        "default": 45000
+      },
+      {
+        "id": "ramp_duration_months",
+        "label": "Ramp Period (Months)",
+        "default": 6
+      },
+      {
+        "id": "gross_margin_pct",
+        "label": "Gross Margin (%)",
+        "default": 75
+      }
+    ],
+    "formula_js": "const monthlyCost = (annual_base_salary + annual_ote_variable * 0.5) / 12; const totalCompRamp = monthlyCost * ramp_duration_months; const totalRampRev = monthly_quota * 0.5 * ramp_duration_months; const totalRampGrossProfit = totalRampRev * (gross_margin_pct / 100); const netInvestment = totalCompRamp - totalRampGrossProfit; const monthlyGrossProfitRamped = monthly_quota * (gross_margin_pct / 100); const payback = netInvestment > 0 && monthlyGrossProfitRamped > 0 ? (netInvestment / monthlyGrossProfitRamped).toFixed(1) : '0'; return { primaryLabel: 'Net Ramp Investment Cost', primaryValue: '$' + Math.max(0, netInvestment).toFixed(2), secondaryLabel: 'Post-Ramp Payback Period', secondaryValue: payback + ' months' };",
+    "upsell_title": "B2B Sales Capacity & Hiring Model",
+    "upsell_desc": "Forecast headcount needs, ramp schedules, and customer acquisition payback across your entire sales organization.",
+    "upsell_price": "$29"
+  },
+  {
+    "slug": "ecommerce-wholesale-vs-dtc-margin-calculator",
+    "title": "E-Commerce Wholesale vs. DTC Margin Calculator",
+    "category": "E-Commerce Finance",
+    "description": "Compare per-unit profit margins and contribution dollars between direct-to-consumer and wholesale distribution channels.",
+    "inputs": [
+      {
+        "id": "msrp",
+        "label": "Retail MSRP ($)",
+        "default": 60
+      },
+      {
+        "id": "cogs",
+        "label": "Cost of Goods Sold ($)",
+        "default": 12
+      },
+      {
+        "id": "dtc_cac_per_unit",
+        "label": "DTC Acquisition Cost ($)",
+        "default": 18
+      },
+      {
+        "id": "dtc_fulfillment_per_unit",
+        "label": "DTC Pick, Pack & Shipping ($)",
+        "default": 7
+      },
+      {
+        "id": "wholesale_discount_pct",
+        "label": "Wholesale Discount Off MSRP (%)",
+        "default": 50
+      }
+    ],
+    "formula_js": "const dtcProfit = msrp - cogs - dtc_cac_per_unit - dtc_fulfillment_per_unit; const wholesalePrice = msrp * (1 - wholesale_discount_pct / 100); const wholesaleProfit = wholesalePrice - cogs; const wholesaleMargin = wholesalePrice > 0 ? (wholesaleProfit / wholesalePrice) * 100 : 0; return { primaryLabel: 'Wholesale vs DTC Profit / Unit', primaryValue: '$' + wholesaleProfit.toFixed(2) + ' vs $' + dtcProfit.toFixed(2), secondaryLabel: 'Wholesale Net Margin', secondaryValue: wholesaleMargin.toFixed(1) + '%' };",
+    "upsell_title": "Omnichannel Pricing & Channel Strategy Kit",
+    "upsell_desc": "Model multi-channel margins, minimum order quantities (MOQs), and trade discount structures in Excel.",
+    "upsell_price": "$19"
   }
 ]
