@@ -848,5 +848,69 @@
     "upsell_title": "Omnichannel Pricing & Channel Strategy Kit",
     "upsell_desc": "Model multi-channel margins, minimum order quantities (MOQs), and trade discount structures in Excel.",
     "upsell_price": "$19"
+  },
+  {
+    "slug": "ecommerce-subscription-box-churn-calculator",
+    "title": "US E-commerce Subscription Box Churn & LTV Calculator (USD)",
+    "category": "E-commerce",
+    "description": "Calculate monthly subscriber churn rate, customer lifetime value (LTV), and projected annual recurring revenue for US subscription boxes.",
+    "inputs": [
+      {
+        "id": "active_subscribers",
+        "label": "Total Active Subscribers",
+        "default": 1200
+      },
+      {
+        "id": "churned_subscribers",
+        "label": "Subscribers Cancelled per Month",
+        "default": 96
+      },
+      {
+        "id": "average_order_value",
+        "label": "Monthly Box Price ($)",
+        "default": 45
+      },
+      {
+        "id": "gross_margin_pct",
+        "label": "Gross Margin (%)",
+        "default": 65
+      }
+    ],
+    "formula_js": "const monthlyChurnRate = (churned_subscribers / active_subscribers) * 100; const averageLifespanMonths = churned_subscribers > 0 ? active_subscribers / churned_subscribers : 12; const monthlyGrossProfitPerUser = average_order_value * (gross_margin_pct / 100); const customerLtv = monthlyGrossProfitPerUser * averageLifespanMonths; const projectedArr = active_subscribers * average_order_value * 12; return { primaryLabel: 'Estimated Customer LTV', primaryValue: '$' + customerLtv.toFixed(2), secondaryLabel: 'Monthly Churn Rate', secondaryValue: monthlyChurnRate.toFixed(1) + '%' };",
+    "upsell_title": "Subscription Box Cohort Analysis & Retention Dashboard",
+    "upsell_desc": "Optimize your retention funnel and reduce monthly subscriber churn with our plug-and-play Excel model.",
+    "upsell_price": "$29"
+  },
+  {
+    "slug": "b2b-saas-expansion-mrr-calculator",
+    "title": "US B2B SaaS Expansion MRR & Net New ARR Calculator (USD)",
+    "category": "B2B",
+    "description": "Model your B2B SaaS net new Annual Recurring Revenue by factoring in account expansion, contraction, and base churn.",
+    "inputs": [
+      {
+        "id": "starting_mrr",
+        "label": "Starting MRR ($)",
+        "default": 50000
+      },
+      {
+        "id": "expansion_mrr",
+        "label": "Expansion MRR from Upgrades ($)",
+        "default": 4000
+      },
+      {
+        "id": "contraction_mrr",
+        "label": "Contraction MRR from Downgrades ($)",
+        "default": 1500
+      },
+      {
+        "id": "churned_mrr",
+        "label": "Lost MRR from Cancellations ($)",
+        "default": 2500
+      }
+    ],
+    "formula_js": "const netNewMrr = expansion_mrr - contraction_mrr - churned_mrr; const endingMrr = starting_mrr + netNewMrr; const netMrrGrowthRate = (netNewMrr / starting_mrr) * 100; const netRetentionRate = ((starting_mrr + expansion_mrr - contraction_mrr - churned_mrr) / starting_mrr) * 100; return { primaryLabel: 'Ending MRR (Projected)', primaryValue: '$' + endingMrr.toLocaleString(), secondaryLabel: 'Net Revenue Retention (NRR)', secondaryValue: netRetentionRate.toFixed(1) + '%' };",
+    "upsell_title": "SaaS Financial Model & Board Deck Template",
+    "upsell_desc": "Present bulletproof ARR growth metrics and cohort retention to US venture capitalists and board members.",
+    "upsell_price": "$49"
   }
 ]
