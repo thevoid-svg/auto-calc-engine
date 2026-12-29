@@ -981,5 +981,69 @@
     "upsell_title": "Enterprise Deal Desk Pricing Matrix & Approval Template",
     "upsell_desc": "Equip your US sales team with guardrails to protect margins on large custom B2B contracts.",
     "upsell_price": "$29"
+  },
+  {
+    "slug": "ecommerce-reorder-point-safety-stock-calculator",
+    "title": "E-Commerce Safety Stock & Reorder Point Calculator",
+    "category": "Inventory Management",
+    "description": "Calculate your optimal inventory reorder point and safety stock levels to prevent stockouts without over-allocating working capital.",
+    "inputs": [
+      {
+        "id": "avg_daily_units",
+        "label": "Average Daily Unit Sales",
+        "default": 50
+      },
+      {
+        "id": "max_daily_units",
+        "label": "Peak Daily Unit Sales",
+        "default": 85
+      },
+      {
+        "id": "avg_lead_time_days",
+        "label": "Average Supplier Lead Time (Days)",
+        "default": 14
+      },
+      {
+        "id": "max_lead_time_days",
+        "label": "Maximum Supplier Lead Time (Days)",
+        "default": 21
+      },
+      {
+        "id": "unit_cost",
+        "label": "Unit COGS ($)",
+        "default": 18
+      }
+    ],
+    "formula_js": "const safetyStock = (max_daily_units * max_lead_time_days) - (avg_daily_units * avg_lead_time_days); const reorderPoint = (avg_daily_units * avg_lead_time_days) + safetyStock; const safetyStockVal = safetyStock * unit_cost; return { primaryLabel: 'Reorder Point', primaryValue: Math.round(reorderPoint).toLocaleString('en-US') + ' units', secondaryLabel: 'Safety Stock Holding Value', secondaryValue: '$' + Math.round(safetyStockVal).toLocaleString('en-US') + ' (' + Math.round(safetyStock) + ' units)' };",
+    "upsell_title": "Inventory Optimization & Reorder Planner Spreadsheet",
+    "upsell_desc": "Automate purchase orders and safety stock buffers across thousands of SKUs in Excel and Notion.",
+    "upsell_price": "$29"
+  },
+  {
+    "slug": "b2b-saas-rule-of-40-calculator",
+    "title": "B2B SaaS Rule of 40 & Valuation Calculator",
+    "category": "SaaS Finance",
+    "description": "Determine your SaaS company's Rule of 40 health score and estimate valuation multiples for private equity or VC fundraising.",
+    "inputs": [
+      {
+        "id": "arr",
+        "label": "Annual Recurring Revenue (ARR) ($)",
+        "default": 5000000
+      },
+      {
+        "id": "yoy_growth_pct",
+        "label": "YoY ARR Growth Rate (%)",
+        "default": 50
+      },
+      {
+        "id": "ebitda_margin_pct",
+        "label": "EBITDA or FCF Margin (%)",
+        "default": -15
+      }
+    ],
+    "formula_js": "const ruleOf40Score = yoy_growth_pct + ebitda_margin_pct; const isHealthy = ruleOf40Score >= 40; const estMultiple = ruleOf40Score >= 40 ? (6 + (ruleOf40Score - 40) * 0.15) : Math.max(2, 6 - (40 - ruleOf40Score) * 0.1); const estValuation = arr * estMultiple; return { primaryLabel: 'Rule of 40 Score', primaryValue: ruleOf40Score.toFixed(1) + '%' + (isHealthy ? ' (Passing)' : ' (Below Target)'), secondaryLabel: 'Est. ARR Valuation Multiple', secondaryValue: estMultiple.toFixed(1) + 'x ARR ($' + (estValuation / 1000000).toFixed(2) + 'M)' };",
+    "upsell_title": "SaaS Financial Model & Valuation Dashboard",
+    "upsell_desc": "Comprehensive financial model template with scenario planning, cohort analysis, and valuation benchmarks.",
+    "upsell_price": "$47"
   }
 ]
