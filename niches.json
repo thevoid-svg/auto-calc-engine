@@ -1045,5 +1045,94 @@
     "upsell_title": "SaaS Financial Model & Valuation Dashboard",
     "upsell_desc": "Comprehensive financial model template with scenario planning, cohort analysis, and valuation benchmarks.",
     "upsell_price": "$47"
+  },
+  {
+    "slug": "ecommerce-bnpl-fee-margin-calculator",
+    "title": "E-Commerce BNPL Fee & Net Margin Calculator",
+    "category": "E-Commerce Finance",
+    "description": "Calculate the net profit impact and ROI of offering Buy Now Pay Later (BNPL) payment methods like Affirm or Klarna versus standard credit card processing.",
+    "inputs": [
+      {
+        "id": "avg_order_value",
+        "label": "Baseline Average Order Value ($)",
+        "default": 120
+      },
+      {
+        "id": "monthly_orders",
+        "label": "Monthly Order Volume",
+        "default": 500
+      },
+      {
+        "id": "standard_cc_fee_pct",
+        "label": "Standard CC Processing Fee (%)",
+        "default": 2.9
+      },
+      {
+        "id": "standard_cc_fixed",
+        "label": "Standard CC Fixed Fee ($)",
+        "default": 0.3
+      },
+      {
+        "id": "bnpl_take_rate_pct",
+        "label": "BNPL Merchant Fee (%)",
+        "default": 5.9
+      },
+      {
+        "id": "bnpl_fixed_fee",
+        "label": "BNPL Fixed Fee ($)",
+        "default": 0.3
+      },
+      {
+        "id": "aov_lift_pct",
+        "label": "Expected AOV Lift on BNPL Orders (%)",
+        "default": 15
+      },
+      {
+        "id": "bnpl_share_pct",
+        "label": "Orders Switching to BNPL (%)",
+        "default": 20
+      },
+      {
+        "id": "gross_margin_pct",
+        "label": "Product Gross Margin (%)",
+        "default": 60
+      }
+    ],
+    "formula_js": "const baseRevenue = avg_order_value * monthly_orders; const baseCcFees = monthly_orders * (avg_order_value * (standard_cc_fee_pct / 100) + standard_cc_fixed); const baseCogs = baseRevenue * (1 - gross_margin_pct / 100); const baseNetProfit = baseRevenue - baseCogs - baseCcFees; const bnplOrders = monthly_orders * (bnpl_share_pct / 100); const standardOrders = monthly_orders - bnplOrders; const bnplAov = avg_order_value * (1 + aov_lift_pct / 100); const bnplRev = bnplOrders * bnplAov; const standardRev = standardOrders * avg_order_value; const totalRev = bnplRev + standardRev; const bnplFees = bnplOrders * (bnplAov * (bnpl_take_rate_pct / 100) + bnpl_fixed_fee); const standardCcFeesNew = standardOrders * (avg_order_value * (standard_cc_fee_pct / 100) + standard_cc_fixed); const totalCogs = (standardRev * (1 - gross_margin_pct / 100)) + (bnplRev * (1 - gross_margin_pct / 100)); const totalFees = bnplFees + standardCcFeesNew; const newNetProfit = totalRev - totalCogs - totalFees; const netProfitDiff = newNetProfit - baseNetProfit; const sign = netProfitDiff >= 0 ? '+' : ''; const formattedDiff = sign + '$' + netProfitDiff.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); const newMargin = totalRev > 0 ? (newNetProfit / totalRev) * 100 : 0; return { primaryLabel: 'Monthly Net Profit Impact', primaryValue: formattedDiff, secondaryLabel: 'New Overall Net Margin', secondaryValue: newMargin.toFixed(2) + '%' };",
+    "upsell_title": "E-Commerce Payment Gateway & BNPL Optimization Model",
+    "upsell_desc": "Comprehensive Excel model comparing Shopify Payments, Stripe, Affirm, Klarna, and PayPal merchant fees and net margin contribution.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "b2b-saas-magic-number-calculator",
+    "title": "B2B SaaS Magic Number & Sales Efficiency Calculator",
+    "category": "SaaS Metrics",
+    "description": "Evaluate your quarterly sales and marketing spend efficiency to determine if your SaaS company is ready to scale acquisition.",
+    "inputs": [
+      {
+        "id": "quarterly_sm_spend",
+        "label": "Previous Quarter S&M Spend ($)",
+        "default": 150000
+      },
+      {
+        "id": "current_quarter_arr",
+        "label": "Current Quarter Ending ARR ($)",
+        "default": 1200000
+      },
+      {
+        "id": "previous_quarter_arr",
+        "label": "Previous Quarter Ending ARR ($)",
+        "default": 1000000
+      },
+      {
+        "id": "gross_margin_pct",
+        "label": "Subscription Gross Margin (%)",
+        "default": 80
+      }
+    ],
+    "formula_js": "const netNewArr = current_quarter_arr - previous_quarter_arr; const annualizedNewArr = netNewArr * 4; const magicNumber = quarterly_sm_spend > 0 ? (annualizedNewArr / quarterly_sm_spend) : 0; const gmAdjustedMagicNumber = magicNumber * (gross_margin_pct / 100); let status = 'Low Efficiency (< 0.75)'; if (magicNumber >= 1.0) { status = 'High Efficiency (Scale S&M)'; } else if (magicNumber >= 0.75) { status = 'Moderate Efficiency (0.75 - 1.0)'; } return { primaryLabel: 'SaaS Magic Number', primaryValue: magicNumber.toFixed(2), secondaryLabel: 'Gross Margin-Adjusted Magic Number', secondaryValue: gmAdjustedMagicNumber.toFixed(2) + ' (' + status + ')' };",
+    "upsell_title": "B2B SaaS GTM Efficiency & Payback Operating Model",
+    "upsell_desc": "Benchmark SaaS Magic Number, CAC Payback, LTV, and Rule of 40 in one investor-ready Excel dashboard.",
+    "upsell_price": "$29"
   }
 ]
