@@ -1134,5 +1134,59 @@
     "upsell_title": "B2B SaaS GTM Efficiency & Payback Operating Model",
     "upsell_desc": "Benchmark SaaS Magic Number, CAC Payback, LTV, and Rule of 40 in one investor-ready Excel dashboard.",
     "upsell_price": "$29"
+  },
+  {
+    "slug": "b2b-customer-expansion-cost-calculator",
+    "title": "B2B Customer Expansion Cost & ROI Calculator (USD)",
+    "category": "B2B Finance",
+    "description": "Calculate the true cost of upselling existing B2B accounts and measure your net expansion efficiency.",
+    "inputs": [
+      {
+        "id": "current_arr",
+        "label": "Current Account ARR ($)",
+        "default": 50000
+      },
+      {
+        "id": "expansion_arr",
+        "label": "New Expansion ARR ($)",
+        "default": 15000
+      },
+      {
+        "id": "upsell_cost",
+        "label": "Total Cost to Upsell ($)",
+        "default": 3000
+      }
+    ],
+    "formula_js": "const expansionRoi = ((expansion_arr - upsell_cost) / upsell_cost) * 100; const newTotalArr = current_arr + expansion_arr; return { primaryLabel: 'Expansion ROI', primaryValue: expansionRoi.toFixed(1) + '%', secondaryLabel: 'New Total ARR', secondaryValue: '$' + newTotalArr.toLocaleString() };",
+    "upsell_title": "B2B Account Expansion & Upsell Financial Model",
+    "upsell_desc": "Streamline your account management workflows and track net revenue retention with this executive spreadsheet.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "ecommerce-flash-sale-discount-margin-calculator",
+    "title": "E-Commerce Flash Sale & Margin Impact Calculator (USD)",
+    "category": "E-Commerce",
+    "description": "Determine if your promotional volume spike will offset margin compression during limited-time sales events.",
+    "inputs": [
+      {
+        "id": "baseline_margin",
+        "label": "Baseline Profit Margin (%)",
+        "default": 45
+      },
+      {
+        "id": "discount_pct",
+        "label": "Flash Sale Discount (%)",
+        "default": 20
+      },
+      {
+        "id": "volume_multiplier",
+        "label": "Expected Volume Multiplier (x)",
+        "default": 2.5
+      }
+    ],
+    "formula_js": "const newMargin = baseline_margin - discount_pct; const profitIndex = (newMargin * volume_multiplier) / baseline_margin * 100; return { primaryLabel: 'New Profit Margin', primaryValue: newMargin.toFixed(1) + '%', secondaryLabel: 'Profit Index vs Baseline', secondaryValue: profitIndex.toFixed(0) + '%' };",
+    "upsell_title": "E-Commerce Promotional Calendar & Margin Planner",
+    "upsell_desc": "Plan profitable flash sales and discount thresholds without eroding your annual store profitability.",
+    "upsell_price": "$15"
   }
 ]
