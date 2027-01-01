@@ -1188,5 +1188,64 @@
     "upsell_title": "E-Commerce Promotional Calendar & Margin Planner",
     "upsell_desc": "Plan profitable flash sales and discount thresholds without eroding your annual store profitability.",
     "upsell_price": "$15"
+  },
+  {
+    "slug": "ecommerce-amazon-storage-fee-calculator",
+    "title": "Amazon FBA Storage Fee & IPI Impact Calculator (USD)",
+    "category": "E-Commerce",
+    "description": "Calculate monthly Amazon FBA inventory storage fees, long-term storage penalties, and how Inventory Performance Index (IPI) thresholds impact your bottom line.",
+    "inputs": [
+      {
+        "id": "cubic_feet",
+        "label": "Average Cubic Feet Stored",
+        "default": 250
+      },
+      {
+        "id": "months_in_storage",
+        "label": "Average Months in FBA Warehouse",
+        "default": 4
+      },
+      {
+        "id": "is_peak_season",
+        "label": "Peak Season Storage Rate Active? (1=Yes, 0=No)",
+        "default": 1
+      }
+    ],
+    "formula_js": "const rate = is_peak_season === 1 ? 0.87 : 0.56;\nconst standardFee = cubic_feet * rate * Math.min(months_in_storage, 9);\nconst surcharge = months_in_storage > 6 ? (cubic_feet * 6.90) : 0;\nconst totalCost = standardFee + surcharge;\nreturn { primaryLabel: 'Total Estimated Storage Fees', primaryValue: '$' + totalCost.toFixed(2), secondaryLabel: 'Monthly Storage Run-Rate', secondaryValue: '$' + (totalCost / Math.max(months_in_storage, 1)).toFixed(2) };",
+    "upsell_title": "Amazon FBA Inventory Profitability & Restock Tracker",
+    "upsell_desc": "Optimize your inventory turnover, minimize storage fees, and protect your profit margins on Amazon.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "b2b-enterprise-saas-discount-margin-calculator",
+    "title": "B2B Enterprise SaaS Deal Discount & Net Margin Calculator (USD)",
+    "category": "B2B SaaS",
+    "description": "Analyze the true financial impact of multi-year enterprise SaaS discounts on Gross Margin, ACV, and Customer Lifetime Value.",
+    "inputs": [
+      {
+        "id": "list_acv",
+        "label": "List Annual Contract Value (ACV) ($)",
+        "default": 60000
+      },
+      {
+        "id": "discount_pct",
+        "label": "Proposed Discount Percentage (%)",
+        "default": 25
+      },
+      {
+        "id": "contract_years",
+        "label": "Contract Length (Years)",
+        "default": 3
+      },
+      {
+        "id": "cost_to_serve_pct",
+        "label": "COGS / Cost to Serve (%)",
+        "default": 15
+      }
+    ],
+    "formula_js": "const discountedAcv = list_acv * (1 - (discount_pct / 100));\nconst totalContractValue = discountedAcv * contract_years;\nconst totalCogs = totalContractValue * (cost_to_serve_pct / 100);\nconst grossProfit = totalContractValue - totalCogs;\nconst marginPct = (grossProfit / totalContractValue) * 100;\nreturn { primaryLabel: 'Total Contract Gross Profit', primaryValue: '$' + grossProfit.toLocaleString('en-US', {maximumFractionDigits: 0}), secondaryLabel: 'Discounted Annual ACV', secondaryValue: '$' + discountedAcv.toLocaleString('en-US', {maximumFractionDigits: 0}) };",
+    "upsell_title": "Enterprise Deal Desk & Margin Approval Matrix",
+    "upsell_desc": "Empower your sales reps to close profitable deals while maintaining strict gross margin floors.",
+    "upsell_price": "$29"
   }
 ]
