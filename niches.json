@@ -1247,5 +1247,69 @@
     "upsell_title": "Enterprise Deal Desk & Margin Approval Matrix",
     "upsell_desc": "Empower your sales reps to close profitable deals while maintaining strict gross margin floors.",
     "upsell_price": "$29"
+  },
+  {
+    "slug": "b2b-saas-quick-ratio-calculator",
+    "title": "B2B SaaS Quick Ratio & MRR Efficiency Calculator",
+    "category": "SaaS Finance",
+    "description": "Evaluate subscription revenue growth efficiency and retention health by comparing MRR gains against MRR losses.",
+    "inputs": [
+      {
+        "id": "new_mrr",
+        "label": "New Customer MRR ($)",
+        "default": 15000
+      },
+      {
+        "id": "expansion_mrr",
+        "label": "Expansion MRR ($)",
+        "default": 5000
+      },
+      {
+        "id": "churned_mrr",
+        "label": "Churned MRR ($)",
+        "default": 3000
+      },
+      {
+        "id": "contraction_mrr",
+        "label": "Contraction MRR ($)",
+        "default": 1000
+      }
+    ],
+    "formula_js": "const totalGains = Number(new_mrr) + Number(expansion_mrr); const totalLosses = Number(churned_mrr) + Number(contraction_mrr); const quickRatio = totalLosses > 0 ? (totalGains / totalLosses).toFixed(2) : totalGains.toFixed(2); const netGrowth = totalGains - totalLosses; return { primaryLabel: 'SaaS Quick Ratio', primaryValue: quickRatio + 'x', secondaryLabel: 'Net Monthly Recurring Revenue Growth', secondaryValue: '$' + netGrowth.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) };",
+    "upsell_title": "Executive SaaS Growth & Retention Financial Model",
+    "upsell_desc": "Benchmark your MRR expansion, churn velocity, and quick ratio against top VC-backed SaaS standards.",
+    "upsell_price": "$19"
+  },
+  {
+    "slug": "ecommerce-moq-breakeven-calculator",
+    "title": "E-Commerce Minimum Order Quantity (MOQ) Profit Calculator",
+    "category": "E-Commerce Operations",
+    "description": "Determine the minimum order volume required to absorb supplier fixed setup costs while hitting target profit margins.",
+    "inputs": [
+      {
+        "id": "supplier_setup_cost",
+        "label": "Fixed Supplier Setup & Tooling Fee ($)",
+        "default": 2500
+      },
+      {
+        "id": "unit_cost",
+        "label": "Unit Manufacturing & Freight Cost ($)",
+        "default": 12.5
+      },
+      {
+        "id": "target_sell_price",
+        "label": "Target Retail Selling Price ($)",
+        "default": 45.0
+      },
+      {
+        "id": "target_profit_margin",
+        "label": "Target Net Profit Margin (%)",
+        "default": 25
+      }
+    ],
+    "formula_js": "const price = Number(target_sell_price); const cost = Number(unit_cost); const setup = Number(supplier_setup_cost); const marginPct = Number(target_profit_margin) / 100; const marginPerUnit = price * (1 - marginPct) - cost; const minUnits = marginPerUnit > 0 ? Math.ceil(setup / marginPerUnit) : 0; const totalCost = setup + (minUnits * cost); return { primaryLabel: 'Minimum Order Quantity', primaryValue: minUnits > 0 ? minUnits.toLocaleString('en-US') + ' units' : 'Margin Target Unachievable', secondaryLabel: 'Total Upfront Inventory Capital Required', secondaryValue: '$' + totalCost.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) };",
+    "upsell_title": "Supplier Negotiation & Inventory Cash Flow Matrix",
+    "upsell_desc": "Model multi-tiered supplier MOQs and plan inventory capital requirements with our pre-formatted Notion & Excel templates.",
+    "upsell_price": "$17"
   }
 ]
